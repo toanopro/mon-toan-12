@@ -3,9 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cổng Thông Tin Học Tập Toán 12 - Nhóm 1</title>
+    <title>Math 12 - Vũ Trụ Toán Học | Nhóm 1</title>
     
-    <!-- CẤU HÌNH HIỂN THỊ CÔNG THỨC TOÁN (MATHJAX) -->
     <script>
         window.MathJax = {
             tex: {
@@ -17,438 +16,567 @@
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     
     <style>
-        /* --- PHẦN CSS (GIỮ NGUYÊN UI CŨ + TINH CHỈNH ẢNH) --- */
-        
+        /* --- CẤU HÌNH GIAO DIỆN HIỆN ĐẠI (MATH-VERSE UI) --- */
         :root {
-            --primary-color: #0d6efd; /* Màu chủ đạo xanh dương */
-            --secondary-color: #6c757d;
-            --bg-color: #f8f9fa;
-            --text-color: #212529;
-            --card-bg: #ffffff;
+            --primary: #4361ee;   /* Xanh dương hiện đại */
+            --secondary: #3f37c9; /* Xanh tím */
+            --accent: #f72585;    /* Hồng neon tạo điểm nhấn */
+            --glass: rgba(255, 255, 255, 0.85); /* Hiệu ứng kính */
+            --bg-grid: #eef2f6;
         }
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             margin: 0;
             padding: 0;
-            background-color: var(--bg-color);
-            color: var(--text-color);
+            color: #2b2d42;
             line-height: 1.6;
+            /* TEXTURE NỀN: Lưới toán học */
+            background-color: var(--bg-grid);
+            background-image: 
+                linear-gradient(rgba(67, 97, 238, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(67, 97, 238, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            scroll-behavior: smooth;
         }
 
-        /* Header & Navigation */
+        /* --- HEADER --- */
         header {
-            background: linear-gradient(135deg, #0d6efd, #0043a8);
+            background: linear-gradient(120deg, #4361ee, #7209b7);
             color: white;
-            padding: 40px 0;
+            padding: 60px 20px;
             text-align: center;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-bottom-right-radius: 80px;
+            box-shadow: 0 10px 30px rgba(67, 97, 238, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Trang trí Header */
+        header::before {
+            content: "∫";
+            position: absolute;
+            font-size: 10rem;
+            opacity: 0.1;
+            top: -20px;
+            left: 20px;
+            font-family: serif;
+        }
+        header::after {
+            content: "∑";
+            position: absolute;
+            font-size: 10rem;
+            opacity: 0.1;
+            bottom: -20px;
+            right: 20px;
+            font-family: serif;
         }
 
         header h1 {
             margin: 0;
-            font-size: 2.5rem;
+            font-size: 3rem;
             text-transform: uppercase;
-            letter-spacing: 2px;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.2);
         }
 
-        header p {
-            font-size: 1.2rem;
-            opacity: 0.9;
-        }
+        header p { font-size: 1.3rem; opacity: 0.95; margin-top: 10px; }
 
+        /* --- NAVIGATION GLASSMORPHISM --- */
         nav {
-            background-color: #003366;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        nav ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
             display: flex;
             justify-content: center;
-            flex-wrap: wrap;
+            gap: 15px;
+            position: sticky;
+            top: 20px;
+            z-index: 1000;
+            margin-top: -30px; /* Đẩy lên đè vào header chút */
         }
 
-        nav ul li a {
-            display: block;
-            padding: 15px 25px;
-            color: white;
+        nav a {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 12px 25px;
             text-decoration: none;
+            color: var(--secondary);
             font-weight: bold;
-            transition: background 0.3s;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.5);
+            font-size: 0.95rem;
         }
 
-        nav ul li a:hover {
-            background-color: #0d6efd;
+        nav a:hover {
+            background: var(--accent);
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(247, 37, 133, 0.4);
         }
 
-        /* Container */
+        /* --- CONTAINER & SECTIONS --- */
         .container {
-            max-width: 1100px;
-            margin: 30px auto;
+            max-width: 1200px;
+            margin: 60px auto;
             padding: 0 20px;
         }
 
-        /* Grid & Cards - Cập nhật để chứa ảnh */
+        /* Animation xuất hiện */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        section {
+            margin-bottom: 60px;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            color: var(--secondary);
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--primary);
+        }
+        
+        .section-title span {
+            background: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-right: 15px;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        /* --- CARD GRID --- */
         .grid-container {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 25px;
-            margin-bottom: 40px;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
         }
 
         .card {
-            background: var(--card-bg);
-            border-radius: 10px;
-            /* Bỏ padding ở card cha để ảnh tràn viền */
-            padding: 0; 
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-            border-top: 5px solid var(--primary-color);
-            transition: transform 0.3s, box-shadow 0.3s;
-            overflow: hidden; /* Bo tròn góc cho hình ảnh */
+            background: var(--glass);
+            border-radius: 20px;
+            padding: 0;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Hiệu ứng nảy */
+            overflow: hidden;
             display: flex;
             flex-direction: column;
+            border: 1px solid rgba(255,255,255,0.6);
         }
 
         .card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(67, 97, 238, 0.2);
+            border-color: var(--primary);
         }
 
-        /* CSS Mới cho hình ảnh minh họa */
         .card-img {
             width: 100%;
-            height: 180px;
+            height: 160px;
             object-fit: cover;
-            background-color: #e9ecef;
+            background-color: #e0e7ff;
             border-bottom: 1px solid #eee;
         }
 
-        /* CSS Mới cho nội dung bên trong card (để bù lại padding đã bỏ ở .card) */
         .card-content {
-            padding: 20px;
+            padding: 25px;
         }
 
         .card h3 {
-            color: var(--primary-color);
+            color: var(--primary);
             margin-top: 0;
-            margin-bottom: 15px;
             font-size: 1.4rem;
-            border-bottom: 1px solid #eee;
-            padding-bottom: 10px;
         }
 
+        /* Công thức nổi bật */
         .formula {
-            background-color: #eef4ff;
-            padding: 12px;
-            border-radius: 8px;
-            font-family: 'Courier New', Courier, monospace;
+            background: linear-gradient(to right, #e0c3fc, #8ec5fc); /* Gradient nhẹ */
+            padding: 15px;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
             text-align: center;
             font-weight: bold;
             margin: 15px 0;
-            border: 1px dashed #b6d4fe;
-            color: #084298;
-            font-size: 1.1em; /* Tăng kích thước chữ công thức */
+            color: #2b2d42;
+            font-size: 1.1em;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
         }
 
         .note {
             font-size: 0.9em;
             color: #666;
             font-style: italic;
-            background-color: #f8f9fa;
-            padding: 8px;
-            border-radius: 4px;
+            background-color: #f1f3f5;
+            padding: 10px;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
         }
 
-        /* Phần Thành viên */
+        /* --- PHẦN THÀNH VIÊN --- */
         .member-container {
-            background-color: white;
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
             text-align: center;
-            margin-top: 50px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
         }
-
-        #toggleBtn {
-            background-color: var(--primary-color);
-            color: white;
-            border: none;
-            padding: 12px 25px;
-            font-size: 16px;
-            border-radius: 50px;
-            cursor: pointer;
-            transition: all 0.3s;
-            box-shadow: 0 4px 6px rgba(13, 110, 253, 0.3);
-        }
-
-        #toggleBtn:hover {
-            background-color: #0b5ed7;
-            transform: scale(1.05);
+        
+        /* Trang trí nền phần thành viên */
+        .member-container::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 10px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
         }
 
         #memberList {
             list-style: none;
             padding: 0;
-            margin-top: 20px;
+            margin-top: 30px;
             display: none;
             grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 15px;
+            gap: 20px;
         }
         
         #memberList.show {
             display: grid; 
-            animation: fadeIn 0.5s ease-in;
+            animation: slideUp 0.5s ease;
         }
 
         .member-item {
-            background: #f1f3f5;
-            padding: 10px;
-            border-radius: 8px;
-            font-weight: 500;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: 600;
+            color: var(--secondary);
+            border: 2px solid transparent;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .member-item:hover {
+            border-color: var(--accent);
+            background: #fff0f5;
+        }
+
+        .avatar {
+            width: 35px;
+            height: 35px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-        }
-        
-        .member-item::before {
-            content: "👤";
-            margin-right: 8px;
+            font-size: 0.9rem;
         }
 
-        /* Footer */
-        footer {
-            background-color: #343a40;
+        /* Input thêm thành viên */
+        .add-area {
+            margin-top: 30px;
+            display: none;
+            justify-content: center;
+            gap: 15px;
+            animation: slideUp 0.5s ease;
+        }
+        .add-area.show { display: flex; }
+
+        input {
+            padding: 12px 20px;
+            border: 2px solid #ddd;
+            border-radius: 30px;
+            width: 300px;
+            outline: none;
+            transition: 0.3s;
+        }
+        input:focus { border-color: var(--primary); box-shadow: 0 0 10px rgba(67, 97, 238, 0.2); }
+
+        .btn-main {
+            background: var(--primary);
             color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn-main:hover { background: var(--secondary); transform: scale(1.05); }
+
+        .btn-add {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* --- FOOTER --- */
+        footer {
             text-align: center;
-            padding: 20px;
+            padding: 40px;
+            color: #666;
+            font-size: 0.9rem;
             margin-top: 50px;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @media (max-width: 768px) {
-            nav ul {
-                flex-direction: column;
-            }
-            nav ul li a {
-                text-align: center;
-                border-bottom: 1px solid rgba(255,255,255,0.1);
-            }
+            border-top: 1px solid #ddd;
         }
     </style>
 </head>
 <body>
 
     <header>
-        <h1>DỰ ÁN HỌC TẬP: MÔN TOÁN LỚP 12.</h1>
-        <p>Tổng hợp kiến thức trọng tâm và ôn thi Tốt nghiệp THPT.</p>
+        <h1>MATH 12 - VŨ TRỤ TOÁN HỌC</h1>
+        <p>Kiến Thức Trọng Tâm & Ôn Thi Tốt Nghiệp THPT | Nhóm 1 - 12A05</p>
     </header>
 
     <nav>
-        <ul>
-            <li><a href="#dai-so">Đại Số Và Giải Tích</a></li>
-            <li><a href="#hinh-hoc">Hình Học Không Gian</a></li>
-            <li><a href="#trac-nghiem">Góc Trắc Nghiệm</a></li>
-            <li><a href="#thanh-vien">Thành Viên Nhóm</a></li>
-        </ul>
+        <a href="#dai-so">Đại Số</a>
+        <a href="#hinh-hoc">Hình Học</a>
+        <a href="#oxyz-nang-cao">Oxyz (Mới)</a>
+        <a href="#casio">Mẹo Casio</a>
+        <a href="#thanh-vien">Thành Viên</a>
     </nav>
 
     <div class="container">
         
-        <!-- PHẦN 1: ĐẠI SỐ -->
         <section id="dai-so">
-            <h2 style="border-left: 5px solid red; padding-left: 10px; color: #dc3545;">I. Chuyên Đề: Đại Số Và Giải Tích.</h2>
+            <h2 class="section-title"><span>1</span>Đại Số & Giải Tích</h2>
             <div class="grid-container">
-                <!-- Bài 1: Khảo sát hàm số -->
                 <div class="card">
-                    <!-- Hình minh họa đồ thị -->
-                    <img src="https://placehold.co/600x400/e9ecef/0d6efd?text=Do+Thi+Ham+So" alt="Đồ thị hàm số" class="card-img">
+                    <img src="https://placehold.co/600x400/4361ee/ffffff?text=Khao+Sat+Ham+So" class="card-img" alt="Hàm số">
                     <div class="card-content">
-                        <h3>1. Chủ Đề: Khảo Sát Hàm Số.</h3>
-                        <p>Ứng dụng đạo hàm để khảo sát sự biến thiên và vẽ đồ thị hàm số.</p>
+                        <h3>Khảo Sát Hàm Số</h3>
+                        <p>Các bước khảo sát và vẽ đồ thị hàm số $y=f(x)$.</p>
+                        <div class="formula">$$y' = 0 \Leftrightarrow \text{Cực trị}$$</div>
                         <ul>
-                            <li><strong>Đơn điệu:</strong> Xét dấu y'.</li>
-                            <li><strong>Cực trị:</strong> Nghiệm y' đổi dấu.</li>
-                            <li><strong>Tiệm cận:</strong> $\lim_{x \to \infty} y$ (Ngang).</li>
+                            <li>Đồng biến: $y' > 0$</li>
+                            <li>Nghịch biến: $y' < 0$</li>
                         </ul>
-                        <div class="formula">$$y' = 0 \Leftrightarrow x = x_0$$</div>
                     </div>
                 </div>
 
-                <!-- Bài 2: Mũ & Logarit -->
                 <div class="card">
-                    <!-- Hình minh họa logarit -->
-                    <img src="https://placehold.co/600x400/e9ecef/0d6efd?text=Mu+Va+Logarit" alt="Mũ và Logarit" class="card-img">
+                    <img src="https://placehold.co/600x400/4361ee/ffffff?text=Logarit+Exponential" class="card-img" alt="Logarit">
                     <div class="card-content">
-                        <h3>2. Chủ Đề: Mũ Và Logarit.</h3>
-                        <p>Các công thức biến đổi lũy thừa, logarit và giải phương trình mũ.</p>
-                        <div class="formula">$$\log_a(b^\alpha) = \alpha\log_a b$$</div>
-                        <div class="formula">$$a^x = b \Leftrightarrow x = \log_a b$$</div>
-                        <div class="note">ĐK: Cơ số $a > 0, a \neq 1; b > 0$.</div>
+                        <h3>Mũ & Logarit</h3>
+                        <p>Công thức biến đổi và giải phương trình.</p>
+                        <div class="formula">$$\log_a(b) = c \Leftrightarrow b = a^c$$</div>
+                        <div class="note">Lưu ý: Đặt điều kiện xác định trước khi giải!</div>
                     </div>
                 </div>
 
-                <!-- Bài 3: Nguyên hàm -->
                 <div class="card">
-                    <!-- Hình minh họa tích phân -->
-                    <img src="https://placehold.co/600x400/e9ecef/0d6efd?text=Tich+Phan+Area" alt="Nguyên hàm Tích phân" class="card-img">
+                    <img src="https://placehold.co/600x400/4361ee/ffffff?text=Tich+Phan" class="card-img" alt="Tích phân">
                     <div class="card-content">
-                        <h3>3. Chủ Đề: Nguyên Hàm Và Tích Phân.</h3>
-                        <p>Tính diện tích hình phẳng (S) và thể tích khối tròn xoay (V).</p>
-                        <div class="formula">$$S = \int_{a}^{b} |f(x)| dx$$</div>
-                        <div class="formula">$$V = \pi \int_{a}^{b} f^2(x) dx$$</div>
+                        <h3>Nguyên Hàm - Tích Phân</h3>
+                        <p>Ứng dụng tính diện tích (S) và thể tích (V).</p>
+                        <div class="formula">$$S = \int_{a}^{b} |f(x) - g(x)| dx$$</div>
                     </div>
                 </div>
 
-                <!-- Bài 4: Số Phức -->
                 <div class="card">
-                    <!-- Hình minh họa số phức -->
-                    <img src="https://placehold.co/600x400/e9ecef/0d6efd?text=So+Phuc+Z" alt="Số Phức" class="card-img">
+                    <img src="https://placehold.co/600x400/4361ee/ffffff?text=So+Phuc+i" class="card-img" alt="Số phức">
                     <div class="card-content">
-                        <h3>4. Chủ Đề: Số Phức.</h3>
-                        <p>Mở rộng tập số thực, giải phương trình bậc 2 có delta âm.</p>
-                        <div class="formula">$$z = a + bi \quad (i^2 = -1)$$</div>
-                        <ul>
-                            <li><strong>Mô-đun:</strong> $|z| = \sqrt{a^2 + b^2}$</li>
-                            <li><strong>Liên hợp:</strong> $\bar{z} = a - bi$</li>
-                        </ul>
+                        <h3>Số Phức (Complex)</h3>
+                        <p>Tập hợp số phức $\mathbb{C}$ và các phép toán.</p>
+                        <div class="formula">$$z = a + bi \Rightarrow |z| = \sqrt{a^2+b^2}$$</div>
+                        <p>Biểu diễn hình học: Điểm $M(a;b)$</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- PHẦN 2: HÌNH HỌC -->
         <section id="hinh-hoc">
-            <h2 style="border-left: 5px solid green; padding-left: 10px; color: #28a745;">II. Chuyên Đề: Hình Học Không Gian Và Hệ Tọa Độ Oxyz.</h2>
+            <h2 class="section-title"><span>2</span>Hình Học Không Gian</h2>
             <div class="grid-container">
-                <!-- Bài 1: Đa diện -->
                 <div class="card">
-                    <img src="https://placehold.co/600x400/e9ecef/198754?text=Khoi+Da+Dien" alt="Khối Đa Diện" class="card-img">
                     <div class="card-content">
-                        <h3>1. Chủ Đề: Khối Đa Diện.</h3>
-                        <p>Tính thể tích khối chóp và khối lăng trụ đứng/xiên.</p>
-                        <div class="formula">$$V_{chóp} = \frac{1}{3} S_{đáy} \cdot h$$</div>
-                        <div class="formula">$$V_{trụ} = S_{đáy} \cdot h$$</div>
+                        <h3>Khối Đa Diện</h3>
+                        <p>Thể tích các khối cơ bản.</p>
+                        <div class="formula">$$V_{chóp} = \frac{1}{3}Bh \quad | \quad V_{trụ} = Bh$$</div>
                     </div>
                 </div>
-
-                <!-- Bài 2: Nón Trụ Cầu -->
                 <div class="card">
-                    <img src="https://placehold.co/600x400/e9ecef/198754?text=Non+Tru+Cau" alt="Nón Trụ Cầu" class="card-img">
                     <div class="card-content">
-                        <h3>2. Chủ Đề: Mặt Nón, Mặt Trụ, Mặt Cầu.</h3>
-                        <p>Các mặt tròn xoay và công thức tính diện tích xung quanh.</p>
-                        <div class="formula">$$V_{cầu} = \frac{4}{3} \pi R^3$$</div>
-                        <div class="formula">$$S_{xq(nón)} = \pi rl$$</div>
-                        <div class="formula">$$S_{xq(trụ)} = 2\pi rh$$</div>
+                        <h3>Nón - Trụ - Cầu</h3>
+                        <p>Mặt tròn xoay.</p>
+                        <div class="formula">$$S_{cầu} = 4\pi R^2 \quad | \quad V_{cầu} = \frac{4}{3}\pi R^3$$</div>
                     </div>
                 </div>
-
-                <!-- Bài 3: Oxyz -->
                 <div class="card">
-                    <img src="https://placehold.co/600x400/e9ecef/198754?text=Toa+Do+Oxyz" alt="Hệ trục Oxyz" class="card-img">
                     <div class="card-content">
-                        <h3>3. Chủ Đề: Hệ Tọa Độ Trong Không Gian (Oxyz).</h3>
-                        <p>Phương pháp tọa độ hóa để giải toán hình học không gian.</p>
-                        <div class="formula">$$\vec{u}.\vec{v} = x.x' + y.y' + z.z'$$</div>
-                        <div class="note">Mặt cầu (S): $(x-a)^2 + (y-b)^2 + (z-c)^2 = R^2$</div>
-                    </div>
-                </div>
-                
-                 <!-- Bài 4: PT Mặt Phẳng -->
-                 <div class="card">
-                    <img src="https://placehold.co/600x400/e9ecef/198754?text=Mat+Phang+P" alt="Mặt phẳng P" class="card-img">
-                    <div class="card-content">
-                        <h3>4. Chủ Đề: Phương Trình Mặt Phẳng.</h3>
-                        <p>Xác định bởi điểm đi qua $M_0$ và VTPT $\vec{n}(A;B;C)$.</p>
+                        <h3>Mặt Phẳng (Oxyz)</h3>
+                        <p>Phương trình mặt phẳng đi qua $M_0$ có VTPT $\vec{n}$.</p>
                         <div class="formula">$$A(x-x_0) + B(y-y_0) + C(z-z_0) = 0$$</div>
-                        <div class="note">Dạng tổng quát: $Ax + By + Cz + D = 0$</div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- PHẦN 3: TRẮC NGHIỆM -->
-        <section id="trac-nghiem" style="background: #fff3cd; padding: 20px; border-radius: 10px; margin-bottom: 40px;">
-            <h2 style="color: #856404;">III. Góc Kiểm Tra Kiến Thức Nhanh.</h2>
-            <p><strong>Câu hỏi:</strong> Đồ thị hàm số $y = \frac{x-1}{x+1}$ có tiệm cận đứng là?</p>
-            <div style="margin: 15px 0;">
-                <input type="radio" name="quiz" id="qa"> <label for="qa">x = 1</label>
-                <input type="radio" name="quiz" id="qb" style="margin-left: 20px;"> <label for="qb">x = -1</label>
-                <input type="radio" name="quiz" id="qc" style="margin-left: 20px;"> <label for="qc">y = 1</label>
+        <section id="oxyz-nang-cao">
+            <h2 class="section-title"><span>3</span>Oxyz: Đường Thẳng & Vị Trí Tương Đối</h2>
+            <div class="grid-container">
+                <div class="card">
+                    <div class="card-content">
+                        <h3>Phương Trình Đường Thẳng</h3>
+                        <p>Đi qua $M(x_0; y_0; z_0)$ có VTCP $\vec{u}(a;b;c)$.</p>
+                        <div class="note">
+                            <b>Tham số:</b><br>
+                            $x = x_0 + at$<br>
+                            $y = y_0 + bt$<br>
+                            $z = z_0 + ct$
+                        </div>
+                        <div class="formula">$$\frac{x-x_0}{a} = \frac{y-y_0}{b} = \frac{z-z_0}{c}$$</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <h3>Khoảng Cách & Góc</h3>
+                        <p>Khoảng cách từ điểm M đến mặt phẳng (P).</p>
+                        <div class="formula">$$d(M,P) = \frac{|Ax_M + By_M + Cz_M + D|}{\sqrt{A^2+B^2+C^2}}$$</div>
+                        <p>Góc giữa đường thẳng và mặt phẳng: $\sin \phi = \frac{|\vec{u}.\vec{n}|}{|\vec{u}|.|\vec{n}|}$</p>
+                    </div>
+                </div>
             </div>
-            <button onclick="checkAnswer()" style="padding: 8px 15px; cursor: pointer; background: #ffc107; border: none; font-weight: bold;">Kiểm tra đáp án</button>
-            <p id="quizResult" style="font-weight: bold; margin-top: 10px;"></p>
         </section>
 
-        <!-- PHẦN 4: THÀNH VIÊN -->
+        <section id="casio">
+            <h2 class="section-title"><span>4</span>Góc Casio & Mẹo Thi</h2>
+            <div class="grid-container">
+                <div class="card" style="border-left: 5px solid var(--accent);">
+                    <div class="card-content">
+                        <h3>Bấm Máy Số Phức</h3>
+                        <p>Chế độ: <b>MENU 2 (Complex)</b></p>
+                        <ul>
+                            <li>Tính mô-đun: <b>Shift + Abs</b></li>
+                            <li>Liên hợp: <b>OPTN -> Conjugate</b></li>
+                            <li>Tìm căn bậc 2: Dùng lệnh Pol(x,y) hoặc giải PT bậc 2.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card" style="border-left: 5px solid var(--accent);">
+                    <div class="card-content">
+                        <h3>Bấm Máy Tích Phân</h3>
+                        <p>Chế độ: <b>MENU 1 (Normal)</b></p>
+                        <p>Nhập trực tiếp tích phân xác định để kiểm tra kết quả nguyên hàm.</p>
+                        <div class="note">Mẹo: Nếu đề hỏi $\int f(x)$, hãy tính đạo hàm đáp án tại $x_0$ rồi trừ đi $f(x_0)$.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="quiz" style="background: #fff3cd; padding: 30px; border-radius: 20px; text-align: center; border: 2px dashed #ffc107;">
+            <h3 style="color: #856404; margin-top: 0;">⚡ Thử Thách Nhanh</h3>
+            <p style="font-size: 1.1rem;">Đồ thị hàm số $y = \frac{2x-1}{x+1}$ có tiệm cận ngang là?</p>
+            <div style="margin: 20px 0;">
+                <label style="margin: 0 15px;"><input type="radio" name="quiz" id="qa"> y = 2</label>
+                <label style="margin: 0 15px;"><input type="radio" name="quiz" id="qb"> x = -1</label>
+                <label style="margin: 0 15px;"><input type="radio" name="quiz" id="qc"> y = 1/2</label>
+            </div>
+            <button onclick="checkAnswer()" style="background: #ffc107; border: none; padding: 10px 25px; border-radius: 20px; font-weight: bold; cursor: pointer;">Kiểm tra ngay</button>
+            <p id="quizResult" style="font-weight: bold; margin-top: 15px; min-height: 20px;"></p>
+        </section>
+
         <section id="thanh-vien" class="member-container">
-            <h2 style="color: var(--primary-color);">DANH SÁCH THÀNH VIÊN THỰC HIỆN DỰ ÁN.</h2>
-            <p style="font-style: italic; color: #666;">Nhóm 1 bao gồm 10 thành viên - Niên khóa 2025-2026.</p>
+            <h2 style="color: var(--primary);">NHÓM 1 - LỚP 12A05</h2>
+            <p>Biệt đội chinh phục điểm 10 Toán Học</p>
             
-            <button id="toggleBtn" onclick="toggleMembers()">
-                👁️ Hiện danh sách thành viên
+            <button class="btn-main" id="toggleBtn" onclick="toggleMembers()">
+                👁️ Hiện Danh Sách Thành Viên
             </button>
 
-            <!-- Danh sách thành viên -->
             <ul id="memberList">
-                <li class="member-item">Gia Bảo (Trưởng nhóm)</li>
-                <li class="member-item">Nhật Trường</li>
-                <li class="member-item">Anh Thư</li>
-                <li class="member-item">Ngọc Tuệ</li>
-                <li class="member-item">Hiền My</li>
-                <li class="member-item">Tường Vy</li>
-                <li class="member-item">Minh Hoa</li>
-                <li class="member-item">Xuân Mai</li>
-                <li class="member-item">Văn Thắng</li>
-                <li class="member-item">Đức Toàn</li>
+                <li class="member-item"><div class="avatar">B</div>Gia Bảo (Leader)</li>
+                <li class="member-item"><div class="avatar">T</div>Nhật Trường</li>
+                <li class="member-item"><div class="avatar">T</div>Anh Thư</li>
+                <li class="member-item"><div class="avatar">T</div>Ngọc Tuệ</li>
+                <li class="member-item"><div class="avatar">M</div>Hiền My</li>
+                <li class="member-item"><div class="avatar">V</div>Tường Vy</li>
+                <li class="member-item"><div class="avatar">H</div>Minh Hoa</li>
+                <li class="member-item"><div class="avatar">M</div>Xuân Mai</li>
+                <li class="member-item"><div class="avatar">T</div>Văn Thắng</li>
+                <li class="member-item"><div class="avatar">T</div>Đức Toàn</li>
             </ul>
+
+            <div id="addArea" class="add-area">
+                <input type="text" id="inputName" placeholder="Nhập tên thành viên mới...">
+                <button class="btn-add" onclick="themThanhVien()">+ Thêm</button>
+            </div>
         </section>
 
     </div>
 
     <footer>
-        <p>&copy; 2026 Dự án Tin học & Toán học - Trường THPT...</p>
-        <p>Thiết kế bởi Nhóm 12A - Sử dụng HTML5, CSS3, JavaScript</p>
+        <p>&copy; 2026 Dự án Tin học & Toán học | Developed by Group 1</p>
     </footer>
 
-    <!-- JS -->
     <script>
-        // 1. Hàm Ẩn/Hiện
+        // 1. Ẩn/Hiện Thành Viên
         function toggleMembers() {
             var list = document.getElementById("memberList");
+            var inputArea = document.getElementById("addArea");
             var btn = document.getElementById("toggleBtn");
 
             if (list.classList.contains('show')) {
                 list.classList.remove('show');
-                btn.innerHTML = "👁️ Hiện danh sách thành viên";
-                btn.style.backgroundColor = "#0d6efd";
+                inputArea.classList.remove('show');
+                btn.innerHTML = "👁️ Hiện Danh Sách Thành Viên";
+                btn.style.background = "#4361ee";
             } else {
                 list.classList.add('show');
-                btn.innerHTML = "❌ Ẩn danh sách thành viên";
-                btn.style.backgroundColor = "#dc3545";
+                inputArea.classList.add('show');
+                btn.innerHTML = "❌ Ẩn Danh Sách";
+                btn.style.background = "#f72585";
             }
         }
 
-        // 2. Hàm Quiz
-        function checkAnswer() {
-            var resultText = document.getElementById("quizResult");
-            var rightAnswer = document.getElementById("qb");
+        // 2. Thêm Thành Viên
+        function themThanhVien() {
+            var input = document.getElementById("inputName");
+            var name = input.value.trim();
 
-            if (rightAnswer.checked) {
-                resultText.innerText = "Chính xác! Tiệm cận đứng là nghiệm của mẫu số: x = -1.";
-                resultText.style.color = "green";
+            if (name === "") {
+                alert("Vui lòng nhập tên!");
+                return;
+            }
+
+            var li = document.createElement("li");
+            li.className = "member-item";
+            var firstLetter = name.charAt(0).toUpperCase();
+            li.innerHTML = `<div class="avatar">${firstLetter}</div> ${name}`;
+
+            document.getElementById("memberList").appendChild(li);
+            input.value = "";
+        }
+
+        // 3. Quiz
+        function checkAnswer() {
+            var result = document.getElementById("quizResult");
+            var right = document.getElementById("qa"); // Đáp án đúng là y=2 (hệ số tử / hệ số mẫu)
+
+            if (right.checked) {
+                result.innerHTML = "🎉 Chính xác! Tiệm cận ngang y = a/c = 2/1 = 2.";
+                result.style.color = "green";
             } else {
-                resultText.innerText = "Chưa đúng rồi. Hãy nhớ Tiệm cận đứng là nghiệm của mẫu số nhé!";
-                resultText.style.color = "red";
+                result.innerHTML = "😅 Sai rồi. Nhớ công thức y = a/c nhé!";
+                result.style.color = "red";
             }
         }
     </script>
